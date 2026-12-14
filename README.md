@@ -6,7 +6,7 @@ Would It Replicate?
 
 Would It Replicate? is a series of ten short, interactive statistics modules for psychology students. Each module is built around a psychology finding that didnt hold up as well as people first believed. Each paper is used as a vehicle to teach statsistical inference via linear modelling. I find this approach a much more approachable and intuitive way of thinking about statistical inference compared to the way that many intro stats texts teach it.  
 
-The series draws on three resources that I’ve found particularly helpful in developing my own understanding of statistics. These are Jonas Kristoffer Lindeløv’s Common Statistical Tests Are Linear Models, Richard McElreath’s Statistical Rethinking, and Ian Hussey and Jamie Cummins’s work on teaching statistics through Monte Carlo simulation.
+The series draws on three resources that I’ve found particularly helpful in developing my own understanding of statistics. These are Jonas Kristoffer Lindeløv’s Common Statistical Tests Are Linear Models, Richard McElreath’s Statistical Rethinking, and the recent open access textbook by Ian Hussey and Jamie Cummins on teaching statistics through Monte Carlo simulation.
 
 The instructional design elements behind the resource draws heavily on the fluency-based, mastery-oriented approach which is characteristic of Programmed Instruction and other behaviour analytic approaches to adaptive teaching.
 
