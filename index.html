@@ -92,47 +92,49 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
 #how-it-works details{border-block:1px solid var(--faint);margin:1.15rem 0}
 #how-it-works summary{padding:13px 0;cursor:pointer;color:#812b1e}
 #how-it-works summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
-#lab{--red:#92271c;--edge:#c7baa4;position:relative;border-block:3px double var(--ink);padding:1.15rem 0;margin:1.8rem 0;background:linear-gradient(transparent,#faf6ee 32%,#faf6ee 74%,transparent)}
-#lab [hidden]{display:none!important}
-#lab button,#lab em,#lab strong,#lab div{font-family:Georgia,"Times New Roman",serif!important}
-#lab button{color:var(--ink);font-size:1.05rem;background:none;cursor:pointer;border:0;touch-action:manipulation}
-#lab button:focus-visible{outline:2px solid var(--red);outline-offset:2px;z-index:4}
-#lab .labtop,#lab .ends,#lab .actions{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
-#lab .labtop{color:var(--red);font-size:1rem}
-#lab h3{font-size:clamp(1.55rem,4vw,2rem);margin:.55rem 0}
-#lab .pair{display:flex;justify-content:center;align-items:center;gap:clamp(.65rem,4vw,2rem);margin:1rem 0;text-align:center}
-#lab .pair div{flex:1;max-width:14rem;border-block:1px solid var(--edge);padding:.42rem 0;font-size:1rem}
-#lab .pair strong{display:block;font-size:2rem;font-weight:400;line-height:1.15}
-#lab .orb,#lab .bead{display:block;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ddd,#565453 19%,#191816 54%,#000 84%);box-shadow:0 2px 3px #37230d36}
-#lab .orb,#lab .red{background:radial-gradient(circle at 32% 26%,#ffb3a6,#e8413a 20%,#b8141d 60%,#5a060b 100%)}
-#lab .orb{width:1.25rem;height:1.25rem}
-#lab #meanpin{position:relative;height:1.45rem;color:var(--red);font-size:.97rem;text-align:center;margin-inline:5.55556%}
-#lab #meanpin::before{content:"▲";position:absolute;left:var(--mean);transform:translateX(-50%);top:0}
-#lab .axis{text-align:center;font-size:1rem}
-#lab .ends{font-size:.94rem;color:var(--muted);margin:.25rem 0 .85rem}
-#lab .plot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:.65rem;isolation:isolate}
-#lab .bin{padding:0;display:flex;flex-direction:column;position:relative;align-items:stretch;min-width:0;border-radius:4px}
-#lab .stack{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;height:var(--height);padding-bottom:4px;border-bottom:1px solid var(--ink);background:linear-gradient(var(--edge),var(--edge)) center/1px 100% no-repeat}
-#lab .bin:nth-child(5) .stack{background-image:linear-gradient(var(--ink),var(--ink))}
-#lab .bead{width:var(--size);height:var(--size);flex:none}
-#lab .tick{padding-top:5px;line-height:1.45}
-#lab .bin:focus-visible,#lab .marked{background:#eadbca}
-#lab .marked .tick{color:var(--red);font-weight:bold}
-#lab .miss{background:none;border:2px dashed var(--red);box-shadow:none}
-@media(hover:hover){#lab .bin:enabled:hover{background:#ede4d4}#lab .bin:enabled:hover .tick{color:var(--red)}}
-#lab .bin:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
-#lab .actions{justify-content:center;margin:.55rem 0}
-#lab .actions button{padding:.55rem .95rem;border:1px solid var(--muted);border-radius:4px;min-height:44px}
-#lab .actions .go,#lab .actions button:hover{background:var(--ink);color:var(--paper)}
-#lab #reply{border-left:2px solid var(--red);padding:0 .8rem;margin:.9rem 0}
-#lab #reply:empty{display:none}
-#lab #prompt{margin-bottom:.5rem}
-#lab .note{font-size:.98rem;color:var(--muted);text-align:center;margin:.65rem 0 0}
-@media(max-width:440px){#lab .ends,#lab .labtop{font-size:.85rem}#lab .pair div{font-size:.93rem}#lab .actions button{padding-inline:.62rem}}
-@media(prefers-reduced-motion:no-preference){
-#lab .land{animation:land .42s ease-in both}
-@keyframes land{0%{transform:translateY(-55px);opacity:0}65%{transform:translateY(0);opacity:1}82%{transform:translateY(-6px)}100%{transform:translateY(0)}}
-}
+#fit{--wine:#91261c;--hair:#d3c7b2;border-block:3px double var(--ink);padding:1rem 0;margin:2rem auto}
+#fit [hidden]{display:none!important}
+#fit *{font-family:Georgia,"Times New Roman",serif!important}
+#fit .strip,#fit .controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+#fit .strip{color:var(--wine);font-size:1rem}
+#fit h3{font-size:clamp(1.55rem,4vw,2rem);margin:.65rem 0}
+#fit h3:focus{outline:none}
+#fit p{margin:.6rem 0}
+#fit .frame{padding:.7rem .25rem .3rem;background:#faf6ec;border-block:1px solid var(--hair);margin:.85rem 0}
+#fit .key{display:flex;justify-content:center;gap:.4rem 1rem;flex-wrap:wrap;font-size:.96rem}
+#fit .key span{display:flex;align-items:center;gap:.4rem}
+#fit .key i{display:inline-block;width:1.25rem;border-top:2px solid var(--wine)}
+#fit #optimal i{border-top:2px dashed #225b54}
+#fit .dot{display:block;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 2px #24140855;background:radial-gradient(circle at 32% 26%,#eee,#65615e 19%,#211f1d 54%,#000 84%)}
+#fit .chart{position:relative;margin:1.35rem .65rem 2rem 2rem;height:clamp(145px,24vh,225px);isolation:isolate;user-select:none}
+#fit .gridline,#fit .rule{position:absolute;width:100%;border-top:1px solid #e0d6c4;pointer-events:none}
+#fit .gridline span{position:absolute;right:calc(100% + .4rem);transform:translateY(-55%);font-size:.87rem}
+#fit .rule{border-top:2px solid var(--wine);z-index:2;transform:translateY(-1px)}
+#fit #bestline{border-top:2px dashed #225b54;z-index:3}
+#fit .case{position:absolute;inset-block:0}
+#fit .case .dot{position:absolute;transform:translate(-50%,-50%);z-index:4}
+#fit .stem{position:absolute;width:2px;left:-1px;background:#827666;z-index:1}
+#fit .name{position:absolute;top:calc(100% + .3rem);transform:translateX(-50%);font-size:.95rem}
+#fit .movable{touch-action:none;cursor:ns-resize}
+#fit button{font:inherit;font-size:1.05rem;line-height:1.35;color:var(--ink);background:transparent;padding:.65rem .85rem;min-height:46px;border:1px solid #877a68;border-radius:4px;cursor:pointer}
+#fit button:enabled:hover{background:#eadfcb}
+#fit button:disabled{color:var(--ink);opacity:1;cursor:default}
+#fit .choices{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
+#fit .choices button{text-align:left}
+#fit .choices .wrong{text-decoration:line-through;text-decoration-color:var(--wine)}
+#fit .choices .correct{background:#dce6da;border-color:#346151}
+#fit button.go,#fit button.go:hover{color:var(--paper);background:var(--ink)}
+#fit button:focus-visible,#fit input:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+#fit #feedback:not(:empty){border-left:2px solid var(--wine);padding:.15rem .85rem;margin:1rem 0}
+#fit #feedback:empty{display:none}
+#fit .adjust{display:flex;align-items:center;gap:.7rem;padding:.4rem .2rem}
+#fit input{min-width:0;flex:1;accent-color:var(--wine);height:44px;cursor:pointer}
+#fit output{color:var(--wine);font-size:1.35rem;min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+#fit .adjust button{min-width:44px}
+#fit .caption{font-size:.95rem;text-align:center;color:#5a5144}
+#fit #details{font-size:1rem}
+#fit .controls{justify-content:center}
+@media(max-width:620px){#fit .choices{grid-template-columns:1fr}#fit .adjust{gap:.35rem}#fit .key{font-size:.89rem}#fit .chart{height:154px}}
 #how-it-works .reading li{margin:0 0 .85rem;line-height:1.5}
 #how-it-works .reading ul{padding-left:1.15rem}
 #how-it-works .return{display:inline-block;padding:.7rem 0}
@@ -219,169 +221,193 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
   <p>Have you ever followed a worked example in a statistics lecture, only to get home, open up the exercise and wonder where on earth to start?</p>
   <p>Throughout these tutorials, I’ll ask you to make predictions, plot scores and fit models to data. You’ll get feedback as you go. The useful thing about <em>active responding</em> is that it can bring a misunderstanding to light while there’s still an opportunity to do something about it. Let me give you an example.</p>
 
-  <section id="lab" aria-labelledby="labtitle">
-   <div class="labtop"><span>From Lesson II · The Mozart Effect</span><span id="phase"></span></div>
-   <h3 id="labtitle">Where would you put the red marble?</h3>
-   <p>Imagine you’ve asked a group of students to solve a puzzle after listening to Mozart and another after sitting in silence. Each black marble shows one student’s difference in scores. A marble at +1 means they scored one point higher after Mozart.</p>
-   <p id="prompt" tabindex="-1"></p>
-   <div class="pair" id="pair">
-    <div><span id="mname"></span><strong id="mval"></strong></div>
-    <span class="orb" aria-hidden="true"></span>
-    <div><span id="sname"></span><strong id="sval"></strong></div>
+  <section id="fit" aria-labelledby="fitTitle">
+   <div class="strip"><span>From Lesson I · One mean</span><span id="progress"></span></div>
+   <h3 id="fitTitle" tabindex="-1">What is a residual?</h3>
+   <p id="explain"></p>
+   <div class="frame">
+    <div class="key"><span><b class="dot"></b>Words recalled</span><span><i></i><span id="legend"></span></span><span id="optimal" hidden><i></i><span id="bestLabel"></span></span></div>
+    <div class="chart" id="chart" role="img"></div>
+    <div class="caption" id="caption"></div>
    </div>
-   <div class="axis" id="axis">Difference in points · Mozart − silence</div>
-   <div id="bins" class="plot" role="group" aria-labelledby="axis" aria-describedby="prompt"></div>
-   <div id="meanpin" hidden aria-hidden="true"></div>
-   <div class="ends"><span>← Higher after silence</span><span>Higher after Mozart →</span></div>
-   <div class="actions" id="tools">
-    <button id="skip">I can’t plot this pair</button>
-    <button id="hint">Give me a hint</button>
+   <p id="question"></p>
+   <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
+   <div id="adjust" class="adjust" hidden>
+    <button id="down" aria-label="Lower prediction by 0.1">−</button>
+    <input id="estimate" type="range" min="0" max="20" step="0.1" aria-label="Predicted words recalled">
+    <button id="up" aria-label="Raise prediction by 0.1">+</button>
+    <output id="readout" for="estimate"></output>
    </div>
-   <p id="reply" role="status" aria-atomic="true"></p>
-   <div class="actions">
-    <button hidden class="go" id="next"></button>
-    <button hidden id="restart">Try a new class</button>
+   <p id="feedback" role="status" aria-atomic="true"></p>
+   <div class="controls">
+    <button id="compare" hidden></button>
+    <button id="advance" class="go" hidden></button>
+    <button id="resetFit" hidden>Start again</button>
    </div>
-   <p class="note" id="sample"></p>
-   <noscript>Enable JavaScript to try the simulation.</noscript>
+   <details id="details" hidden><summary>See the scores and residuals</summary><div id="numbers"></div></details>
+   <noscript>Enable JavaScript to try the questions and move the prediction line.</noscript>
   </section>
   <script>
   (() => {
-    const el = id => document.getElementById(id);
-    const signed = n => n > 0 ? '+'+n : String(n).replace('-', '−');
-    const rand = n => Math.floor(Math.random()*n);
-    const bins = el('bins'), reply = el('reply'), next = el('next');
-    let counts, added, stage, trials, done, attempts, draws, positive, negative;
-    function simulate(){
-      counts = Array(9).fill(0);
-      // Equal score distributions in both conditions. Shift the difference by 4 for the array index.
-      for(let i=0;i<18;i++) counts[4+rand(5)-rand(5)]++;
-      added = [];
-    }
-    function start(first){
-      draws=positive=negative=0;
-      el("meanpin").hidden=true;
-      simulate();
-      const low = first ? 9 : 6+rand(6), high = low+(first?3:1+rand(4));
-      trials = [['Sam',high,'Sam',low],['Jo',low,'Jo',high],['Mia',high,'Ali',low]];
-      stage = 0;
-      show(!first);
-    }
-    function draw(mark,miss=false){
-      const all = counts.map((v,i)=>v+added.filter(n=>n===i-4).length);
-      const rows = Math.max(5,...all)+1;
-      const size = Math.min(24,Math.floor(188/rows));
-      bins.style.setProperty('--size',size+'px');
-      bins.style.setProperty('--height','196px');
-      bins.replaceChildren();
-      all.forEach((count,i)=>{
-        const n=i-4, active=n===mark, b=document.createElement('button');
-        b.className='bin'+(active?' marked':'');
-        b.disabled=done;
-        b.setAttribute('aria-label',signed(n)+' points, '+count+(count===1?' student':' students'));
-        let dots='';
-        for(let k=0;k<count;k++) dots+='<span class="bead'+(k>=counts[i]?' red':'')+(active&&!miss&&k===count-1?' land':'')+'"></span>';
-        if(active&&miss) dots+='<span class="bead miss"></span>';
-        b.innerHTML='<span class="stack">'+dots+'</span><span class="tick">'+signed(n)+'</span>';
-        b.onclick=()=>answer(n);
-        bins.append(b);
+    const $=id=>document.getElementById(id);
+    const items=[
+      {title:'What is a residual?',
+       intro:'Suppose I ask a group of students to remember a list of 20 words. My model predicts that each student will recall 10. To work out a student’s residual, I take the prediction away from the number they actually recalled.',
+       scores:[14,7,11], names:['Sam','Jo','Ali'],
+       ask:'Sam recalled 14 words. What does Sam’s residual tell us?',
+       options:['How many words Sam recalled','How far above or below the prediction Sam scored','How far Sam scored above or below Jo','How many words Sam forgot'],
+       why:['Fourteen is the observed score. What does the vertical line between Sam’s score and the prediction represent?','Yes. Sam’s residual is +4. The model underestimated Sam’s score by four words.','That would compare two students. Follow the vertical line from Sam’s score down to the prediction.','That would compare Sam’s score with the length of the list. The model predicted 10.'],key:1},
+      {title:'What does the sign tell you?',
+       intro:'A positive residual puts a score above the prediction. A negative residual puts it below. Now imagine I raise my prediction from 10 to 12. The students’ scores stay exactly the same.',
+       scores:[14,7,11],names:['Sam','Jo','Ali'],
+       ask:'Ali’s residual was positive. Why has it become negative?',
+       options:['Ali recalled fewer words the second time','The prediction is now closer to Ali’s score','The prediction has moved above Ali’s score','Ali recalled fewer words than Sam'],
+       why:['We haven’t run the memory task again. Only the prediction has changed.','The two predictions are equally far from 11. Look at which side of the line Ali is on.','Exactly. Ali still recalled 11 words. Raising the line took the residual from +1 to −1 without changing the score.','That was true before I moved the line too. Compare Ali with the red line.'],key:2},
+      {title:'How good is the fit?',
+       intro:'Here are two more students. The model predicts 10 words for each of them. One residual is +4 and the other is −4. Add them together and you get zero.',
+       scores:[14,6],names:['Kim','Ben'],
+       ask:'A student says, “The total is zero, so both predictions must be spot on.” What would you say?',
+       options:['The errors cancel, even though both predictions are out by four words.','The model must have predicted each score correctly.','Only the positive residual counts towards the error.','The two students must have recalled the same number of words.'],
+       why:['Exactly. Squaring each residual before adding them gives us 16 + 16 = 32. Both errors count, and larger misses carry more weight.','A perfect prediction puts a dot on the red line. Is either of these dots on it?','Both predictions miss by four words. What happens when you add numbers with opposite signs?','The dots are at different heights. Look at the two gaps between the dots and the line.'],key:0}
+    ];
+    const chart=$('chart'), range=$('estimate'), next=$('advance'), compare=$('compare');
+    let step, scores, names, guess, mean, submitted, exploring, dragging;
+    const fmt=x=>x.toFixed(1).replace('-','−');
+    const squared=x=>scores.reduce((total,v)=>total+(v-x)**2,0);
+    const height=x=>(20-x)*5+'%';
+    function plot(){
+      let html='';
+      for(let v=0;v<=20;v+=5)html+='<div class="gridline" style="top:'+height(v)+'"><span>'+v+'</span></div>';
+      scores.forEach((v,i)=>{
+        html+='<div class="case" style="left:'+((i+.5)*100/scores.length)+'%"><b class="dot" style="top:'+height(v)+'"></b><div class="stem"></div><span class="name">'+names[i]+'</span></div>';
       });
-      el('sample').textContent='Simulated data · '+(18+added.length)+' students · One marble per student';
+      chart.innerHTML=html+'<div class="rule" id="guessline"></div><div class="rule" id="bestline" hidden></div>';
+      chart.classList.toggle('movable',step===3);
+      $('optimal').hidden=true;
+      update(guess);
     }
-    function show(focus){
-      el("pair").querySelector(".orb").style.visibility="visible";
-      done=false; attempts=0;
-      next.hidden=true; el('restart').hidden=true; el('tools').hidden=false;
-      reply.textContent='';
-      const [a,m,b,s]=trials[stage];
-      el('phase').textContent='Example '+(stage+1)+' of 3';
-      el('mname').textContent=a+' · Mozart'; el('sname').textContent=b+' · Silence';
-      el('mval').textContent=m; el('sval').textContent=s;
-      el('prompt').textContent=[
-        'Here are Sam’s scores. Tap the graph above the number where you’d put Sam’s marble.',
-        'Now try Jo’s scores. Where would you put Jo’s marble?',
-        'Here are two more scores. Can you add a marble for this pair?'][stage];
-      draw();
-      if(focus){el('prompt').focus({preventScroll:true});el('prompt').scrollIntoView({block:'start'});}
+    function update(value){
+      guess=Math.min(20,Math.max(0,Math.round(value*10)/10));
+      range.value=guess;
+      $('readout').textContent=fmt(guess);
+      $('legend').textContent=(step===3?'Your line ':'Prediction ')+(step===3?fmt(guess):guess);
+      $('guessline').style.top=height(guess);
+      chart.querySelectorAll('.stem').forEach((line,i)=>{
+        line.style.top=height(Math.max(scores[i],guess));
+        line.style.height=Math.abs(scores[i]-guess)*5+'%';
+      });
+      chart.setAttribute('aria-label','Words recalled. '+scores.map((v,i)=>names[i]+' '+v).join(', ')+'. Prediction '+fmt(guess)+(submitted?'. Best fit '+fmt(mean):''));
+      $('numbers').textContent=scores.map((v,i)=>names[i]+' recalled '+v+' (residual '+(v>guess?'+':'')+fmt(v-guess)+')').join(' · ');
+      if(exploring)$('feedback').textContent='Sum of squared residuals at '+fmt(guess)+' = '+fmt(squared(guess))+'. The minimum is '+fmt(squared(mean))+' at '+fmt(mean)+'.';
     }
-    function tell(message){
-      reply.textContent=message;
-      reply.scrollIntoView({block:'nearest'});
-    }
-    el('hint').onclick=()=>{
-
-      tell(stage===2?'Check the names above the scores. What does a single marble stand for?':'Which score is higher? Start at zero. Move right for a higher Mozart score and left for a higher silence score. Move one place for each point of difference.');
-    };
-    function answer(n){
-      if(done)return;
-      const [a,m,b,s]=trials[stage], d=m-s;
-      attempts++;
-      const valid=a===b;
-      if(valid?n!==d:n!==null){
-        let msg;
-        if(!valid) msg='Look again at the names. We have Mia’s Mozart score and Ali’s silence score. Can we work out how much either of them changed?';
-        else if(n===null) msg='Both scores are '+a+'’s, so they belong together. Which condition has the higher score? Try placing the marble.';
-        else if(attempts>=2) msg=m+' − '+s+' = '+signed(d)+'. Find '+signed(d)+' on the axis and place the marble there.';
-        else if(n===0) msg='Zero would mean identical scores. How many points apart are '+m+' and '+s+'?';
-        else if(n===-d) msg='You’ve got the distance right. '+a+' scored higher after '+(d>0?'Mozart, so try the right':'silence, so try the left')+' side of zero.';
-        else if(n*d<0) msg='That side means a higher score after '+(n>0?'Mozart':'silence')+'. Check which of '+a+'’s scores is higher and try again.';
-        else msg='You’ve chosen the right side. Your point shows a gap of '+Math.abs(n)+(Math.abs(n)===1?' point.':' points.')+' Count from '+Math.min(m,s)+' up to '+Math.max(m,s)+' and try again.';
-        draw(n,true);
-        if(n!==null) bins.children[n+4].focus({preventScroll:true});
-        tell(msg);return;
+    function setup(n,focus=true){
+      step=n;submitted=exploring=false;dragging=null;
+      const q=items[n], task=n===3;
+      $('feedback').textContent='';
+      $('choices').replaceChildren();
+      $('choices').hidden=task;
+      $('adjust').hidden=$('details').hidden=!task;
+      $('details').open=false;
+      next.hidden=!task;
+      $('resetFit').hidden=compare.hidden=true;
+      $('progress').textContent=task?'Fit the model':'Question '+(n+1)+' of 3';
+      $('fitTitle').textContent=task?'Where would you put the line?':q.title;
+      $('explain').textContent=task?'Here are ten new students. You get one prediction for all ten. Move the red line to make the sum of the squared residuals as small as you can. Watch what happens to the other gaps as you close one of them.':q.intro;
+      $('question').textContent=task?'Drag the line, tap the graph or use the slider. When you’re happy with your prediction, check the fit.':q.ask;
+      if(task){
+        scores=[8,12,7,16,10,9,18,8,11,7];
+        names='ABCDEFGHIJ'.split('');guess=6;
+        prepare();
+      }else{
+        scores=q.scores;names=q.names;guess=n===1?12:10;
+        $('caption').textContent=scores.map((v,i)=>names[i]+' '+v).join('   ·   ');
+        plot();
+        q.options.forEach((label,i)=>{
+          const b=document.createElement('button');
+          b.textContent=label;
+          b.onclick=()=>{
+            const right=i===q.key;
+            b.classList.add(right?'correct':'wrong');
+            b.disabled=true;
+            $('feedback').textContent=q.why[i];
+            if(right){
+              $('choices').querySelectorAll('button').forEach(c=>c.disabled=true);
+              next.hidden=false;
+              next.textContent=n===2?'Fit the model →':'Next question →';
+              next.focus({preventScroll:true});
+            }else{
+              $('choices').querySelector('button:enabled').focus({preventScroll:true});
+            }
+            (right?next:$('feedback')).scrollIntoView({block:'nearest'});
+          };
+          $('choices').append(b);
+        });
       }
-      done=true;
-      if(valid) added.push(d);
-      el("pair").querySelector(".orb").style.visibility="hidden";
-      draw(n);
-      el('tools').hidden=true;
-      const gap=Math.abs(d)+(Math.abs(d)===1?' point':' points');
-      let msg= valid ? 'Yes. '+m+' − '+s+' = '+signed(d)+'. '+a+' scored '+gap+' higher after '+(d>0?'Mozart.':'silence. The two red marbles are equally far from zero. Their positions tell you who did better in which condition.') :
-        'Exactly. We can subtract the numbers, but whose difference would it be? We’d need Mia’s silence score or Ali’s Mozart score to add a marble. That’s why the graph still shows 20 students.';
-      next.hidden=false;
-      next.textContent=stage===2?'Explore another sample':'Next example →';
-      el('restart').hidden=stage!==2;
-      tell(msg);
-      next.focus({preventScroll:true});
+      if(focus)$('fitTitle').focus();
+    }
+    function prepare(){
+      mean=scores.reduce((a,b)=>a+b,0)/scores.length;
+      $('caption').textContent='Simulated recall scores · One dot per student';
+      next.textContent='Check my fit';
+      range.disabled=$('up').disabled=$('down').disabled=false;
+      plot();
+    }
+    function check(){
+      submitted=true;
+      const delta=guess-mean;
+      $('bestline').hidden=$('optimal').hidden=false;
+      $('bestline').style.top=height(mean);
+      $('bestLabel').textContent='Best fit '+fmt(mean);
+      $('feedback').textContent=(delta===0?'You found the minimum.': 'Your line was '+fmt(Math.abs(delta))+(Math.abs(delta)===1?' word':' words')+' too '+(delta>0?'high.':'low.'))+' Your prediction was '+fmt(guess)+'. The best prediction was '+fmt(mean)+', the mean of these ten scores. '+(delta===0?'The lines coincide. The sum of squared residuals is '+fmt(squared(mean))+'.':'Moving to the mean reduces the sum of squared residuals from '+fmt(squared(guess))+' to '+fmt(squared(mean))+' (a reduction of '+fmt(squared(guess)-squared(mean))+').');
+      update(guess);
+      range.disabled=$('up').disabled=$('down').disabled=true;
+      chart.classList.remove('movable');
+      $('question').textContent='The dashed line marks the best fit. Can you see why the longest gaps matter so much when we square them?';
+      next.textContent='Try new scores';
+      compare.hidden=$('resetFit').hidden=false;
+      compare.textContent='Explore the error';
       next.scrollIntoView({block:'nearest'});
     }
     next.onclick=()=>{
-      if(stage<2){stage++;show(true);return;}
-      stage=3;simulate();draw();
-      el('pair').hidden=true;
-      el('phase').textContent='Sampling variation';
-      el('labtitle').textContent='Would another class look the same?';
-      el('prompt').textContent='In this simulation, a student is equally likely to score higher after Mozart or after silence. The red triangle marks the class mean. Before you draw another class, predict which side of zero it will fall on.';
-      el('axis').textContent='Difference in points · Mozart − silence';
-      const sum=counts.reduce((t,c,i)=>t+c*(i-4),0);
-      draws++;
-      if(sum>0) positive++;
-      if(sum<0) negative++;
-      el('meanpin').hidden=false;
-      el('meanpin').style.setProperty('--mean',(50+sum/18*12.5)+'%');
-      el('sample').textContent='Simulated classes of 18 · Mozart higher '+positive+' · Silence higher '+negative+' · Level '+(draws-positive-negative);
-      const avg=(sum/18).toFixed(2).replace('-','−');
-      reply.textContent='▲ Mean difference for this class = '+avg+' points. '+(sum===0?'The two conditions came out level this time.':'This class scored higher on average after '+(sum>0?'Mozart':'silence')+', even though we built no advantage into the simulation.')+' Try a few more classes. Does one condition always come out ahead?';
-      next.textContent='Draw another class';
-      el('restart').textContent='Practise plotting again';
-      if(draws===1) el('prompt').focus({preventScroll:true});
-      if(draws===1) el('labtitle').scrollIntoView({block:'start'});
+      if(step<3)return setup(step+1);
+      if(!submitted)return check();
+      const old=mean;
+      setup(3);
+      do{
+        const centre=6+Math.floor(Math.random()*9);
+        scores=names.map(()=>centre+Math.floor(Math.random()*13)-6);
+      }while(Math.abs(scores.reduce((a,b)=>a+b,0)/10-old)<1 || new Set(scores).size<4);
+      prepare();
     };
-    el('restart').onclick=()=>{
-      el('pair').hidden=false;
-      el('labtitle').textContent='Where would you put the red marble?';
-      el('restart').textContent='Try a new class';
-      start(false);
+    compare.onclick=()=>{
+      exploring=true;
+      compare.hidden=true;chart.classList.add('movable');
+      range.disabled=$('up').disabled=$('down').disabled=false;
+      $('question').textContent='Move your line one word above the mean, then one word below it. What do you notice about the two totals?';
+      update(guess);range.focus();
     };
-    el('skip').onclick=()=>answer(null);
-    start(true);
+    $('resetFit').onclick=()=>setup(0);
+    range.oninput=()=>update(Number(range.value));
+    $('down').onclick=()=>update(guess-.1);
+    $('up').onclick=()=>update(guess+.1);
+    function move(e){
+      const box=chart.getBoundingClientRect();
+      update(20*(1-(e.clientY-box.top)/box.height));
+    }
+    chart.onpointerdown=e=>{
+      if(step!==3||(submitted&&!exploring)||!e.isPrimary||e.button!==0)return;
+      dragging=e.pointerId;chart.setPointerCapture(dragging);move(e);
+    };
+    chart.onpointermove=e=>{if(e.pointerId===dragging)move(e)};
+    chart.onlostpointercapture=chart.onpointercancel=chart.onpointerup=()=>dragging=null;
+    setup(0,false);
   })();
   </script>
 
-  <h3>Why ask you to plot the scores yourself?</h3>
-  <p>I could have shown you the completed graph and told you how to calculate a difference score. You might well have followed the explanation. But would you have known where to put the next marble?</p>
-  <p>Where you put the marble tells me something about that. If you put it the right distance from zero but on the wrong side, there’s very little point in asking you to practise subtraction. It’s the direction of the difference we need to look at.</p>
-  <p>This is one of the reasons I’ve drawn on <em>programmed instruction</em> in designing these tutorials. You work through a series of small steps, get feedback specific to your answer and have another go. I’ll then change something about the example to see whether you can use what you’ve learnt.</p>
+  <h3>Why ask you to move the line?</h3>
+  <p>I could have told you at the outset that the mean gives us the smallest sum of squared residuals. I suspect quite a few of you would have been able to repeat that back to me. I’m rather more interested in what you think will happen to the residuals when you move the line.</p>
+  <p>Suppose you moved it up to meet the highest score. You’d have predicted that student’s score perfectly. What would you have done to the predictions for the students who recalled very few words?</p>
+  <p>The tutorials draw on an approach to teaching called <em>programmed instruction</em>. I’ve tried to break each idea down into small steps, give you frequent opportunities to respond and provide feedback that depends on the answer you give. You’ll then meet the same idea again in a slightly different context.</p>
 
   <h3>Why are the lessons arranged in this order?</h3>
   <p>In the first lesson, you’ll work out how best to describe a set of scores with a single number. In the Mozart lesson, you’ll do much the same thing again. This time, the scores are differences. By the time you get to power posing, you’ll need to make a separate prediction for each of two groups.</p>
