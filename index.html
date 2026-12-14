@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Would It Replicate? | Statistics for psychology</title>
-<meta name="description" content="Explore some of psychology’s most eye-catching and controversial findings through ten interactive statistics lessons. Read about the study, predict its chances of replicating, explore the data, then see what happened when researchers repeated the study.">
+<meta name="description" content="Explore some of psychology’s most eye-catching and controversial findings through ten interactive statistics lessons. Make a prediction, explore the data and see what happened when researchers repeated each study.">
 <style>
 :root{--paper:#f5efe3;--ink:#1f1b16;--muted:#6b6257;--rule:#1f1b16;--rust:#b3541e;--faint:#d9d0c0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -80,6 +80,23 @@ footer p + p{margin-top:8px}
 @media (prefers-reduced-motion:reduce){#tittle{transition:none}}
 a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
 @media(max-height:650px){#boardArea{min-height:160px}}
+
+.cover-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.7rem;margin-top:14px}
+.cover-links .begin{margin:0;padding:10px 0 7px;min-height:44px}
+#how-it-works{max-width:41rem;margin:4rem auto 1rem;scroll-margin-top:1.5rem}
+#how-it-works h2{font:normal clamp(1.85rem,5vw,2.45rem)/1.14 Georgia,"Times New Roman",serif}
+#how-it-works h3,#how-it-works summary,#how-it-works li{font-family:Georgia,"Times New Roman",serif}
+#how-it-works h3{font-weight:400;font-size:1.38rem;line-height:1.2;margin:1.65em 0 .55em}
+#how-it-works p{font-size:clamp(1.08rem,1rem + .35vw,1.22rem);line-height:1.55;margin:0 0 .9em}
+#how-it-works a{text-underline-offset:3px;text-decoration-thickness:1px}
+#how-it-works details{border-block:1px solid var(--faint);margin:1.15rem 0}
+#how-it-works summary{padding:13px 0;cursor:pointer;color:#812b1e}
+#how-it-works summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+#how-it-works .example{padding:1.1rem 1.25rem .3rem;background:#eee6d7;border-left:2px solid var(--rust);margin:1.4rem 0}
+#how-it-works .example details{margin:0;border-bottom:0}
+#how-it-works .reading li{margin:0 0 .85rem;line-height:1.5}
+#how-it-works .reading ul{padding-left:1.15rem}
+#how-it-works .return{display:inline-block;padding:.7rem 0}
 </style>
 </head>
 <body>
@@ -91,14 +108,17 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
   <div class="double" role="presentation"></div>
   <h1 aria-label="Would It Replicate?"><span class="ln" aria-hidden="true">Wou<span id="g1">l</span><span id="g2">d</span> I<span id="g3">t</span></span><span class="ln" aria-hidden="true">Repl<span id="ii">ı</span>cate<span id="g4">?</span></span></h1>
   <p class="sub">Explore some of psychology’s most eye-catching and controversial findings through ten interactive statistics lessons.</p>
-  <a class="begin sc" href="#contents">View contents <span aria-hidden="true">↓</span></a>
+  <nav class="cover-links" aria-label="Course">
+   <a class="begin sc" href="#contents">View contents <span aria-hidden="true">↓</span></a>
+   <a class="begin sc" href="#how-it-works">How it works</a>
+  </nav>
  </div>
  <div id="boardArea" aria-hidden="true"></div>
  <div id="tittle" aria-hidden="true"></div>
 </header>
 
 <main id="contents">
- <p class="preface">We'll see whether listening to Mozart can improve your ability to solve puzzles, and whether forcing a fake smile can actually make you feel happier</p>
+ <p class="preface">We’ll see whether listening to Mozart can improve your ability to solve puzzles, and whether forcing a fake smile can actually make you feel happier.</p>
  <p class="preface">Before you find out what happened when researchers repeated each study, you’ll make your own prediction. Then you’ll fit a model to the data, run simulations and see how your prediction stands up to the evidence.</p>
  <p class="preface">The lessons all draw on research into how people learn. You’ll get immediate feedback as you practise, revisit earlier ideas and apply what you’ve learnt to new examples.</p>
  <h2 class="sc">Contents</h2>
@@ -154,6 +174,49 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
     <span class="caption"><span class="t">Feeling the Future, Revisited</span><span class="s">Bayes factors</span></span>
   </div></li>
  </ol>
+
+ <section id="how-it-works" aria-labelledby="guide-title">
+  <h2 id="guide-title">How it works</h2>
+  <p>Suppose you read that students who listened to Mozart did better on a spatial reasoning task than students who sat in silence. One of the first things I’d want to know is whether these were the same students.</p>
+  <p>It might seem a fairly minor detail. Try answering the following question and see what difference it makes.</p>
+
+  <div class="example">
+   <p>Imagine that each student completes a puzzle after listening to Mozart and another after sitting in silence. One student scores 12 after Mozart and 9 after silence. If you could keep just one number for this student to show how their performance changed between the two conditions, which number would you keep?</p>
+   <details>
+    <summary>Check your answer</summary>
+    <p>I’d keep the difference. Taking the score after silence away from the score after Mozart gives us 12 − 9 = 3. The student scored three points higher after Mozart. If we do this for everyone, we can ask how large that difference was, on average.</p>
+    <p>Now suppose one group listened to Mozart and a different group sat in silence. Each student has only one score. We can still compare the two group means, but we can no longer calculate a difference for each student.</p>
+   </details>
+  </div>
+
+  <h3>Why are the lessons arranged in this order?</h3>
+  <p>In the first lesson, you’ll work out how best to describe a set of scores with a single number. In the Mozart lesson, you’ll do much the same thing again. This time, the scores are differences. By the time you get to power posing, you’ll need to make a separate prediction for each of two groups.</p>
+  <p>I’ve arranged the lessons this way so that, as you encounter a new statistical test, you can see how much of the work you already know how to do. One aim of the series is to show how many of the tests we use in psychology are variations on the same linear model.</p>
+
+  <h3>Why do I keep asking you to do things?</h3>
+  <p>The tutorials draw on an approach to teaching called <em>programmed instruction</em>. The idea is to arrange the material in small steps and give you frequent opportunities to respond and see the consequences of what you do.</p>
+  <p>In the first lesson, for example, you’ll move a line up and down through a set of scores. As you move it, you can see which scores it gets closer to, which it moves further away from and what happens to the total squared error. See if you can find the position that makes that total as small as possible.</p>
+
+  <h3>What if my prediction is wrong?</h3>
+  <p>Before you see the results of a replication, I’ll ask you to predict what the researchers found. You might be quite confident that a finding will hold up. It’s worth taking a moment to ask yourself why.</p>
+  <p>If the result surprises you, go back to the reason you gave for your prediction. Has anything changed your mind? For example, you might have expected a small effect to show up in every study. In the pen-in-mouth simulation, you can set the size of the effect yourself and see how often studies with different numbers of participants detect it.</p>
+
+  <h3>How much practice do I need?</h3>
+  <p>Work at your own pace. In <em>Practise</em>, you’ll get feedback after each answer. If you make an error, read the explanation. You’ll get another opportunity to work on the same idea with two options. Once you get it right, you’ll try it again with all four.</p>
+  <p>For an idea to be marked as secure, you need to answer two different questions about it correctly on your first attempt, with all the options available and no hint. The <em>Mastery check</em> then gives you one question per idea and saves the feedback until the end. If you miss an idea, you can go back and practise it. A perfect score unlocks the optional battle round.</p>
+  <p>When you come back to the tutorials, try explaining the difference between the Mozart and power posing studies before you open either lesson. Can you remember who contributed which scores, and why that mattered?</p>
+
+  <details class="reading">
+   <summary>What research informed the design?</summary>
+   <ul>
+    <li>Skinner described how learners could work through carefully sequenced material at their own pace, responding frequently and receiving feedback. <a href="https://doi.org/10.1126/science.128.3330.969">Skinner (1958), Teaching machines</a>.</li>
+    <li>Trying to recall what you’ve learnt can improve later retention. This is one reason I suggest trying to explain an idea before looking back at the lesson. <a href="https://doi.org/10.1037/a0037559">Rowland (2014), Retrieval practice</a>.</li>
+    <li>Leaving time between practice sessions can help you remember material over longer periods. You can build this into your study by returning to an earlier lesson a few days later. <a href="https://doi.org/10.1037/0033-2909.132.3.354">Cepeda and colleagues (2006), Distributed practice</a>.</li>
+    <li>Mixing related types of question can help you distinguish between them. How much this helps depends on the material and how similar the examples are. <a href="https://doi.org/10.1037/bul0000209">Brunmair and Richter (2019), Interleaved practice</a>.</li>
+   </ul>
+  </details>
+  <a class="return" href="#contents">↑ Back to the lessons</a>
+ </section>
 </main>
 <footer>
  <div class="single" role="presentation"></div>
