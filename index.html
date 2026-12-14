@@ -92,25 +92,47 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
 #how-it-works details{border-block:1px solid var(--faint);margin:1.15rem 0}
 #how-it-works summary{padding:13px 0;cursor:pointer;color:#812b1e}
 #how-it-works summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
-#how-it-works .example{padding:1.1rem 1.25rem .3rem;background:#eee6d7;border-left:2px solid var(--rust);margin:1.4rem 0}
-
-#how-it-works .example{padding:clamp(.85rem,3vw,1.6rem)}
-.example [hidden]{display:none}
-.example .step{display:block;color:#812b1e;font-size:1rem;margin-bottom:.55rem}
-.example .choices{display:grid;gap:.6rem;grid-template-columns:repeat(4,minmax(0,1fr))}
-.example .long{grid-template-columns:1fr}
-.example button{font:normal 1.1rem/1.35 Georgia,"Times New Roman",serif !important;cursor:pointer;min-height:46px;padding:.55rem;border:1px solid var(--muted);background:var(--paper);color:var(--ink);border-radius:4px}
-.example .long button{text-align:left;padding-inline:1rem}
-.example button:enabled:hover{border-color:#812b1e;box-shadow:inset 0 0 0 1px #812b1e}
-.example button:focus-visible{outline:2px solid #812b1e;outline-offset:2px}
-.example button:disabled{cursor:default;opacity:1}
-.example button.chosen{background:var(--ink);color:var(--paper)}
-#how-it-works .answer:not(:empty){margin:1rem 0 0;padding-left:.9rem;border-left:2px solid #812b1e}
-#how-it-works .answer:empty{margin:0}
-#second-task{border-top:1px solid var(--muted);padding-top:1.25rem;margin-top:1.25rem}
-.example #again{margin-top:1rem;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
-@media(max-width:600px){.example .choices:not(.long){grid-template-columns:repeat(2,minmax(0,1fr))}}
-
+#lab{--red:#92271c;--edge:#c7baa4;position:relative;border-block:3px double var(--ink);padding:1.15rem 0;margin:1.8rem 0;background:linear-gradient(transparent,#faf6ee 32%,#faf6ee 74%,transparent)}
+#lab [hidden]{display:none!important}
+#lab button,#lab em,#lab strong,#lab div{font-family:Georgia,"Times New Roman",serif!important}
+#lab button{color:var(--ink);font-size:1.05rem;background:none;cursor:pointer;border:0;touch-action:manipulation}
+#lab button:focus-visible{outline:2px solid var(--red);outline-offset:2px;z-index:4}
+#lab .labtop,#lab .ends,#lab .actions{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+#lab .labtop{color:var(--red);font-size:1rem}
+#lab h3{font-size:clamp(1.55rem,4vw,2rem);margin:.55rem 0}
+#lab .pair{display:flex;justify-content:center;align-items:center;gap:clamp(.65rem,4vw,2rem);margin:1rem 0;text-align:center}
+#lab .pair div{flex:1;max-width:14rem;border-block:1px solid var(--edge);padding:.42rem 0;font-size:1rem}
+#lab .pair strong{display:block;font-size:2rem;font-weight:400;line-height:1.15}
+#lab .orb,#lab .bead{display:block;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ddd,#565453 19%,#191816 54%,#000 84%);box-shadow:0 2px 3px #37230d36}
+#lab .orb,#lab .red{background:radial-gradient(circle at 32% 26%,#ffb3a6,#e8413a 20%,#b8141d 60%,#5a060b 100%)}
+#lab .orb{width:1.25rem;height:1.25rem}
+#lab #meanpin{position:relative;height:1.45rem;color:var(--red);font-size:.97rem;text-align:center;margin-inline:5.55556%}
+#lab #meanpin::before{content:"▲";position:absolute;left:var(--mean);transform:translateX(-50%);top:0}
+#lab .axis{text-align:center;font-size:1rem}
+#lab .ends{font-size:.94rem;color:var(--muted);margin:.25rem 0 .85rem}
+#lab .plot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:.65rem;isolation:isolate}
+#lab .bin{padding:0;display:flex;flex-direction:column;position:relative;align-items:stretch;min-width:0;border-radius:4px}
+#lab .stack{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;height:var(--height);padding-bottom:4px;border-bottom:1px solid var(--ink);background:linear-gradient(var(--edge),var(--edge)) center/1px 100% no-repeat}
+#lab .bin:nth-child(5) .stack{background-image:linear-gradient(var(--ink),var(--ink))}
+#lab .bead{width:var(--size);height:var(--size);flex:none}
+#lab .tick{padding-top:5px;line-height:1.45}
+#lab .bin:focus-visible,#lab .marked{background:#eadbca}
+#lab .marked .tick{color:var(--red);font-weight:bold}
+#lab .miss{background:none;border:2px dashed var(--red);box-shadow:none}
+@media(hover:hover){#lab .bin:enabled:hover{background:#ede4d4}#lab .bin:enabled:hover .tick{color:var(--red)}}
+#lab .bin:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+#lab .actions{justify-content:center;margin:.55rem 0}
+#lab .actions button{padding:.55rem .95rem;border:1px solid var(--muted);border-radius:4px;min-height:44px}
+#lab .actions .go,#lab .actions button:hover{background:var(--ink);color:var(--paper)}
+#lab #reply{border-left:2px solid var(--red);padding:0 .8rem;margin:.9rem 0}
+#lab #reply:empty{display:none}
+#lab #prompt{margin-bottom:.5rem}
+#lab .note{font-size:.98rem;color:var(--muted);text-align:center;margin:.65rem 0 0}
+@media(max-width:440px){#lab .ends,#lab .labtop{font-size:.85rem}#lab .pair div{font-size:.93rem}#lab .actions button{padding-inline:.62rem}}
+@media(prefers-reduced-motion:no-preference){
+#lab .land{animation:land .42s ease-in both}
+@keyframes land{0%{transform:translateY(-55px);opacity:0}65%{transform:translateY(0);opacity:1}82%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+}
 #how-it-works .reading li{margin:0 0 .85rem;line-height:1.5}
 #how-it-works .reading ul{padding-left:1.15rem}
 #how-it-works .return{display:inline-block;padding:.7rem 0}
@@ -194,79 +216,176 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
 
  <section id="how-it-works" aria-labelledby="guide-title">
   <h2 id="guide-title">How it works</h2>
-  <p>Suppose you read that students who listened to Mozart did better on a spatial reasoning task than students who sat in silence. One of the first things I’d want to know is whether these were the same students.</p>
-  <p>It might seem a fairly minor detail. Try answering the following question and see what difference it makes.</p>
+  <p>Have you ever followed a worked example in a statistics lecture, only to get home, open up the exercise and wonder where on earth to start?</p>
+  <p>Throughout these tutorials, I’ll ask you to make predictions, plot scores and fit models to data. You’ll get feedback as you go. The useful thing about <em>active responding</em> is that it can bring a misunderstanding to light while there’s still an opportunity to do something about it. Let me give you an example.</p>
 
-  <div class="example" id="mozart-task">
-   <div role="group" aria-labelledby="first-question">
-    <span class="step">Question 1 of 2</span>
-    <div id="first-question"><p>Imagine that each student completes a puzzle after listening to Mozart and another after sitting in silence. One student scores 12 after Mozart and 9 after silence. If you could keep just one number for this student to show how their performance changed between the two conditions, which number would you keep?</p></div>
-    <div class="choices">
-     <button type="button">12</button><button type="button">9</button>
-     <button type="button">3</button><button type="button">I don’t know</button>
-    </div>
-    <p class="answer" role="status"></p>
+  <section id="lab" aria-labelledby="labtitle">
+   <div class="labtop"><span>From Lesson II · The Mozart Effect</span><span id="phase"></span></div>
+   <h3 id="labtitle">Where would you put the red marble?</h3>
+   <p>Imagine you’ve asked a group of students to solve a puzzle after listening to Mozart and another after sitting in silence. Each black marble shows one student’s difference in scores. A marble at +1 means they scored one point higher after Mozart.</p>
+   <p id="prompt" tabindex="-1"></p>
+   <div class="pair" id="pair">
+    <div><span id="mname"></span><strong id="mval"></strong></div>
+    <span class="orb" aria-hidden="true"></span>
+    <div><span id="sname"></span><strong id="sval"></strong></div>
    </div>
-   <div id="second-task" role="group" aria-labelledby="second-question" hidden>
-    <span class="step">Question 2 of 2</span>
-    <p id="second-question">Now suppose one group listened to Mozart and a different group sat in silence. The mean scores were 12 and 9 respectively. What does the difference of three points tell us this time?</p>
-    <div class="choices long">
-     <button type="button">Each student scored three points higher after Mozart.</button>
-     <button type="button">The Mozart group scored three points higher on average.</button>
-     <button type="button">The best scores in the two groups were three points apart.</button>
-     <button type="button">I don’t know</button>
-    </div>
-    <p class="answer" role="status"></p>
+   <div class="axis" id="axis">Difference in points · Mozart − silence</div>
+   <div id="bins" class="plot" role="group" aria-labelledby="axis" aria-describedby="prompt"></div>
+   <div id="meanpin" hidden aria-hidden="true"></div>
+   <div class="ends"><span>← Higher after silence</span><span>Higher after Mozart →</span></div>
+   <div class="actions" id="tools">
+    <button id="skip">I can’t plot this pair</button>
+    <button id="hint">Give me a hint</button>
    </div>
-   <button id="again" type="button" hidden>Try both questions again</button>
-  </div>
+   <p id="reply" role="status" aria-atomic="true"></p>
+   <div class="actions">
+    <button hidden class="go" id="next"></button>
+    <button hidden id="restart">Try a new class</button>
+   </div>
+   <p class="note" id="sample"></p>
+   <noscript>Enable JavaScript to try the simulation.</noscript>
+  </section>
   <script>
   (() => {
-    const feedback = [
-      ['12 tells us how the student did after Mozart. How much higher was that than 9? Subtracting 9 from 12 gives us a difference of 3 points.',
-       '9 tells us how the student did after silence. Their score after Mozart was 12, so they scored 3 points higher after Mozart.',
-       'Exactly. Both scores belong to the same student. Taking 9 away from 12 tells us they scored 3 points higher after Mozart.',
-       'I’d keep 3. Take the score after silence away from the score after Mozart. The difference, 12 − 9, tells us how much higher this student scored after Mozart.'],
-      ['Each student did just one puzzle. We’d need both scores for each student to work out how their own performance changed. The 3 points are the difference between the group means.',
-       'Exactly. The arithmetic is the same, but this time the two scores are group means. We have only one score for each student.',
-       'To work that out we’d need the highest score in each group. Here we have the two means. The Mozart group scored 3 points higher on average.',
-       'Ask yourself who contributed the two scores. This time 12 and 9 are averages for different groups. The Mozart group scored 3 points higher on average.']
-    ];
-    const task = document.getElementById('mozart-task');
-    const groups = task.querySelectorAll('.choices');
-    const answers = task.querySelectorAll('.answer');
-    const second = document.getElementById('second-task');
-    const again = document.getElementById('again');
-    groups.forEach((group,i) => {
-      const buttons = group.querySelectorAll('button');
-      buttons.forEach((button,j) => button.addEventListener('click', () => {
-        buttons.forEach(b => b.disabled = true);
-        button.classList.add('chosen');
-        answers[i].textContent = feedback[i][j];
-        (i === 0 ? second : again).hidden = false;
-        answers[i].scrollIntoView({block:'nearest'});
-      }));
-    });
-    again.addEventListener('click', () => {
-      groups.forEach(group => group.querySelectorAll('button').forEach(b => {
-        b.disabled = false;
-        b.classList.remove('chosen');
-      }));
-      answers.forEach(a => a.textContent = '');
-      second.hidden = again.hidden = true;
-      task.querySelector('#first-question').scrollIntoView({block:'center'});
-      groups[0].querySelector('button').focus();
-    });
+    const el = id => document.getElementById(id);
+    const signed = n => n > 0 ? '+'+n : String(n).replace('-', '−');
+    const rand = n => Math.floor(Math.random()*n);
+    const bins = el('bins'), reply = el('reply'), next = el('next');
+    let counts, added, stage, trials, done, attempts, draws, positive, negative;
+    function simulate(){
+      counts = Array(9).fill(0);
+      // Equal score distributions in both conditions. Shift the difference by 4 for the array index.
+      for(let i=0;i<18;i++) counts[4+rand(5)-rand(5)]++;
+      added = [];
+    }
+    function start(first){
+      draws=positive=negative=0;
+      el("meanpin").hidden=true;
+      simulate();
+      const low = first ? 9 : 6+rand(6), high = low+(first?3:1+rand(4));
+      trials = [['Sam',high,'Sam',low],['Jo',low,'Jo',high],['Mia',high,'Ali',low]];
+      stage = 0;
+      show(!first);
+    }
+    function draw(mark,miss=false){
+      const all = counts.map((v,i)=>v+added.filter(n=>n===i-4).length);
+      const rows = Math.max(5,...all)+1;
+      const size = Math.min(24,Math.floor(188/rows));
+      bins.style.setProperty('--size',size+'px');
+      bins.style.setProperty('--height','196px');
+      bins.replaceChildren();
+      all.forEach((count,i)=>{
+        const n=i-4, active=n===mark, b=document.createElement('button');
+        b.className='bin'+(active?' marked':'');
+        b.disabled=done;
+        b.setAttribute('aria-label',signed(n)+' points, '+count+(count===1?' student':' students'));
+        let dots='';
+        for(let k=0;k<count;k++) dots+='<span class="bead'+(k>=counts[i]?' red':'')+(active&&!miss&&k===count-1?' land':'')+'"></span>';
+        if(active&&miss) dots+='<span class="bead miss"></span>';
+        b.innerHTML='<span class="stack">'+dots+'</span><span class="tick">'+signed(n)+'</span>';
+        b.onclick=()=>answer(n);
+        bins.append(b);
+      });
+      el('sample').textContent='Simulated data · '+(18+added.length)+' students · One marble per student';
+    }
+    function show(focus){
+      el("pair").querySelector(".orb").style.visibility="visible";
+      done=false; attempts=0;
+      next.hidden=true; el('restart').hidden=true; el('tools').hidden=false;
+      reply.textContent='';
+      const [a,m,b,s]=trials[stage];
+      el('phase').textContent='Example '+(stage+1)+' of 3';
+      el('mname').textContent=a+' · Mozart'; el('sname').textContent=b+' · Silence';
+      el('mval').textContent=m; el('sval').textContent=s;
+      el('prompt').textContent=[
+        'Here are Sam’s scores. Tap the graph above the number where you’d put Sam’s marble.',
+        'Now try Jo’s scores. Where would you put Jo’s marble?',
+        'Here are two more scores. Can you add a marble for this pair?'][stage];
+      draw();
+      if(focus){el('prompt').focus({preventScroll:true});el('prompt').scrollIntoView({block:'start'});}
+    }
+    function tell(message){
+      reply.textContent=message;
+      reply.scrollIntoView({block:'nearest'});
+    }
+    el('hint').onclick=()=>{
+
+      tell(stage===2?'Check the names above the scores. What does a single marble stand for?':'Which score is higher? Start at zero. Move right for a higher Mozart score and left for a higher silence score. Move one place for each point of difference.');
+    };
+    function answer(n){
+      if(done)return;
+      const [a,m,b,s]=trials[stage], d=m-s;
+      attempts++;
+      const valid=a===b;
+      if(valid?n!==d:n!==null){
+        let msg;
+        if(!valid) msg='Look again at the names. We have Mia’s Mozart score and Ali’s silence score. Can we work out how much either of them changed?';
+        else if(n===null) msg='Both scores are '+a+'’s, so they belong together. Which condition has the higher score? Try placing the marble.';
+        else if(attempts>=2) msg=m+' − '+s+' = '+signed(d)+'. Find '+signed(d)+' on the axis and place the marble there.';
+        else if(n===0) msg='Zero would mean identical scores. How many points apart are '+m+' and '+s+'?';
+        else if(n===-d) msg='You’ve got the distance right. '+a+' scored higher after '+(d>0?'Mozart, so try the right':'silence, so try the left')+' side of zero.';
+        else if(n*d<0) msg='That side means a higher score after '+(n>0?'Mozart':'silence')+'. Check which of '+a+'’s scores is higher and try again.';
+        else msg='You’ve chosen the right side. Your point shows a gap of '+Math.abs(n)+(Math.abs(n)===1?' point.':' points.')+' Count from '+Math.min(m,s)+' up to '+Math.max(m,s)+' and try again.';
+        draw(n,true);
+        if(n!==null) bins.children[n+4].focus({preventScroll:true});
+        tell(msg);return;
+      }
+      done=true;
+      if(valid) added.push(d);
+      el("pair").querySelector(".orb").style.visibility="hidden";
+      draw(n);
+      el('tools').hidden=true;
+      const gap=Math.abs(d)+(Math.abs(d)===1?' point':' points');
+      let msg= valid ? 'Yes. '+m+' − '+s+' = '+signed(d)+'. '+a+' scored '+gap+' higher after '+(d>0?'Mozart.':'silence. The two red marbles are equally far from zero. Their positions tell you who did better in which condition.') :
+        'Exactly. We can subtract the numbers, but whose difference would it be? We’d need Mia’s silence score or Ali’s Mozart score to add a marble. That’s why the graph still shows 20 students.';
+      next.hidden=false;
+      next.textContent=stage===2?'Explore another sample':'Next example →';
+      el('restart').hidden=stage!==2;
+      tell(msg);
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest'});
+    }
+    next.onclick=()=>{
+      if(stage<2){stage++;show(true);return;}
+      stage=3;simulate();draw();
+      el('pair').hidden=true;
+      el('phase').textContent='Sampling variation';
+      el('labtitle').textContent='Would another class look the same?';
+      el('prompt').textContent='In this simulation, a student is equally likely to score higher after Mozart or after silence. The red triangle marks the class mean. Before you draw another class, predict which side of zero it will fall on.';
+      el('axis').textContent='Difference in points · Mozart − silence';
+      const sum=counts.reduce((t,c,i)=>t+c*(i-4),0);
+      draws++;
+      if(sum>0) positive++;
+      if(sum<0) negative++;
+      el('meanpin').hidden=false;
+      el('meanpin').style.setProperty('--mean',(50+sum/18*12.5)+'%');
+      el('sample').textContent='Simulated classes of 18 · Mozart higher '+positive+' · Silence higher '+negative+' · Level '+(draws-positive-negative);
+      const avg=(sum/18).toFixed(2).replace('-','−');
+      reply.textContent='▲ Mean difference for this class = '+avg+' points. '+(sum===0?'The two conditions came out level this time.':'This class scored higher on average after '+(sum>0?'Mozart':'silence')+', even though we built no advantage into the simulation.')+' Try a few more classes. Does one condition always come out ahead?';
+      next.textContent='Draw another class';
+      el('restart').textContent='Practise plotting again';
+      if(draws===1) el('prompt').focus({preventScroll:true});
+      if(draws===1) el('labtitle').scrollIntoView({block:'start'});
+    };
+    el('restart').onclick=()=>{
+      el('pair').hidden=false;
+      el('labtitle').textContent='Where would you put the red marble?';
+      el('restart').textContent='Try a new class';
+      start(false);
+    };
+    el('skip').onclick=()=>answer(null);
+    start(true);
   })();
   </script>
+
+  <h3>Why ask you to plot the scores yourself?</h3>
+  <p>I could have shown you the completed graph and told you how to calculate a difference score. You might well have followed the explanation. But would you have known where to put the next marble?</p>
+  <p>Where you put the marble tells me something about that. If you put it the right distance from zero but on the wrong side, there’s very little point in asking you to practise subtraction. It’s the direction of the difference we need to look at.</p>
+  <p>This is one of the reasons I’ve drawn on <em>programmed instruction</em> in designing these tutorials. You work through a series of small steps, get feedback specific to your answer and have another go. I’ll then change something about the example to see whether you can use what you’ve learnt.</p>
 
   <h3>Why are the lessons arranged in this order?</h3>
   <p>In the first lesson, you’ll work out how best to describe a set of scores with a single number. In the Mozart lesson, you’ll do much the same thing again. This time, the scores are differences. By the time you get to power posing, you’ll need to make a separate prediction for each of two groups.</p>
   <p>I’ve arranged the lessons this way so that, as you encounter a new statistical test, you can see how much of the work you already know how to do. One aim of the series is to show how many of the tests we use in psychology are variations on the same linear model.</p>
-
-  <h3>Why do I keep asking you to do things?</h3>
-  <p>The tutorials draw on an approach to teaching called <em>programmed instruction</em>. The idea is to arrange the material in small steps and give you frequent opportunities to respond and see the consequences of what you do.</p>
-  <p>In the first lesson, for example, you’ll move a line up and down through a set of scores. As you move it, you can see which scores it gets closer to, which it moves further away from and what happens to the total squared error. See if you can find the position that makes that total as small as possible.</p>
 
   <h3>What if my prediction is wrong?</h3>
   <p>Before you see the results of a replication, I’ll ask you to predict what the researchers found. You might be quite confident that a finding will hold up. It’s worth taking a moment to ask yourself why.</p>
